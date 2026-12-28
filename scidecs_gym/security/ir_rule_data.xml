@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_gym_branch_company" model="ir.rule">
+        <field name="name">gym.branch: own companies</field>
+        <field name="model_id" ref="model_gym_branch"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_room_company" model="ir.rule">
+        <field name="name">gym.room: own companies</field>
+        <field name="model_id" ref="model_gym_room"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_grade_company" model="ir.rule">
+        <field name="name">gym.grade: own companies</field>
+        <field name="model_id" ref="model_gym_grade"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_skill_company" model="ir.rule">
+        <field name="name">gym.skill: own companies</field>
+        <field name="model_id" ref="model_gym_skill"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_staff_company" model="ir.rule">
+        <field name="name">gym.staff: own companies</field>
+        <field name="model_id" ref="model_gym_staff"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_shift_company" model="ir.rule">
+        <field name="name">gym.shift: own companies</field>
+        <field name="model_id" ref="model_gym_shift"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_time_off_company" model="ir.rule">
+        <field name="name">gym.time.off: own companies</field>
+        <field name="model_id" ref="model_gym_time_off"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_time_off_own" model="ir.rule">
+        <field name="name">gym.time.off: own work</field>
+        <field name="model_id" ref="model_gym_time_off"/>
+        <field name="domain_force">[('staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_time_off_all" model="ir.rule">
+        <field name="name">gym.time.off: all</field>
+        <field name="model_id" ref="model_gym_time_off"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_service_category_company" model="ir.rule">
+        <field name="name">gym.service.category: own companies</field>
+        <field name="model_id" ref="model_gym_service_category"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_service_company" model="ir.rule">
+        <field name="name">gym.service: own companies</field>
+        <field name="model_id" ref="model_gym_service"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_service_grade_company" model="ir.rule">
+        <field name="name">gym.service.grade: own companies</field>
+        <field name="model_id" ref="model_gym_service_grade"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_tag_company" model="ir.rule">
+        <field name="name">gym.tag: own companies</field>
+        <field name="model_id" ref="model_gym_tag"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_family_company" model="ir.rule">
+        <field name="name">gym.family: own companies</field>
+        <field name="model_id" ref="model_gym_family"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_member_company" model="ir.rule">
+        <field name="name">gym.member: own companies</field>
+        <field name="model_id" ref="model_gym_member"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_member_own" model="ir.rule">
+        <field name="name">gym.member: own work</field>
+        <field name="model_id" ref="model_gym_member"/>
+        <field name="domain_force">['|', '|', '|', ('staff_id.user_id', '=', user.id), ('line_ids.staff_id.user_id', '=', user.id), ('line_ids.staff2_id.user_id', '=', user.id), ('class_booking_ids.staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_member_all" model="ir.rule">
+        <field name="name">gym.member: all</field>
+        <field name="model_id" ref="model_gym_member"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_measure_company" model="ir.rule">
+        <field name="name">gym.measure: own companies</field>
+        <field name="model_id" ref="model_gym_measure"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_measure_own" model="ir.rule">
+        <field name="name">gym.measure: own work</field>
+        <field name="model_id" ref="model_gym_measure"/>
+        <field name="domain_force">['|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_measure_all" model="ir.rule">
+        <field name="name">gym.measure: all</field>
+        <field name="model_id" ref="model_gym_measure"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_exercise_company" model="ir.rule">
+        <field name="name">gym.exercise: own companies</field>
+        <field name="model_id" ref="model_gym_exercise"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_workout_company" model="ir.rule">
+        <field name="name">gym.workout: own companies</field>
+        <field name="model_id" ref="model_gym_workout"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_workout_own" model="ir.rule">
+        <field name="name">gym.workout: own work</field>
+        <field name="model_id" ref="model_gym_workout"/>
+        <field name="domain_force">['|', ('template', '=', True), '|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_workout_all" model="ir.rule">
+        <field name="name">gym.workout: all</field>
+        <field name="model_id" ref="model_gym_workout"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_workout_line_company" model="ir.rule">
+        <field name="name">gym.workout.line: own companies</field>
+        <field name="model_id" ref="model_gym_workout_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_workout_line_own" model="ir.rule">
+        <field name="name">gym.workout.line: own work</field>
+        <field name="model_id" ref="model_gym_workout_line"/>
+        <field name="domain_force">['|', ('workout_id.template', '=', True), '|', '|', '|', ('workout_id.member_id.staff_id.user_id', '=', user.id), ('workout_id.member_id.line_ids.staff_id.user_id', '=', user.id), ('workout_id.member_id.line_ids.staff2_id.user_id', '=', user.id), ('workout_id.member_id.class_booking_ids.staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_workout_line_all" model="ir.rule">
+        <field name="name">gym.workout.line: all</field>
+        <field name="model_id" ref="model_gym_workout_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_diet_company" model="ir.rule">
+        <field name="name">gym.diet: own companies</field>
+        <field name="model_id" ref="model_gym_diet"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_diet_own" model="ir.rule">
+        <field name="name">gym.diet: own work</field>
+        <field name="model_id" ref="model_gym_diet"/>
+        <field name="domain_force">['|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_diet_all" model="ir.rule">
+        <field name="name">gym.diet: all</field>
+        <field name="model_id" ref="model_gym_diet"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_diet_line_company" model="ir.rule">
+        <field name="name">gym.diet.line: own companies</field>
+        <field name="model_id" ref="model_gym_diet_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_diet_line_own" model="ir.rule">
+        <field name="name">gym.diet.line: own work</field>
+        <field name="model_id" ref="model_gym_diet_line"/>
+        <field name="domain_force">['|', '|', '|', ('diet_id.member_id.staff_id.user_id', '=', user.id), ('diet_id.member_id.line_ids.staff_id.user_id', '=', user.id), ('diet_id.member_id.line_ids.staff2_id.user_id', '=', user.id), ('diet_id.member_id.class_booking_ids.staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_diet_line_all" model="ir.rule">
+        <field name="name">gym.diet.line: all</field>
+        <field name="model_id" ref="model_gym_diet_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_timetable_company" model="ir.rule">
+        <field name="name">gym.timetable: own companies</field>
+        <field name="model_id" ref="model_gym_timetable"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_class_company" model="ir.rule">
+        <field name="name">gym.class: own companies</field>
+        <field name="model_id" ref="model_gym_class"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_class_own" model="ir.rule">
+        <field name="name">gym.class: own work</field>
+        <field name="model_id" ref="model_gym_class"/>
+        <field name="domain_force">['|', ('staff_id.user_id', '=', user.id), ('planned_staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_class_all" model="ir.rule">
+        <field name="name">gym.class: all</field>
+        <field name="model_id" ref="model_gym_class"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_class_booking_company" model="ir.rule">
+        <field name="name">gym.class.booking: own companies</field>
+        <field name="model_id" ref="model_gym_class_booking"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_class_booking_own" model="ir.rule">
+        <field name="name">gym.class.booking: own work</field>
+        <field name="model_id" ref="model_gym_class_booking"/>
+        <field name="domain_force">[('staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_class_booking_all" model="ir.rule">
+        <field name="name">gym.class.booking: all</field>
+        <field name="model_id" ref="model_gym_class_booking"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_entry_company" model="ir.rule">
+        <field name="name">gym.entry: own companies</field>
+        <field name="model_id" ref="model_gym_entry"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_freeze_company" model="ir.rule">
+        <field name="name">gym.freeze: own companies</field>
+        <field name="model_id" ref="model_gym_freeze"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_freeze_own" model="ir.rule">
+        <field name="name">gym.freeze: own work</field>
+        <field name="model_id" ref="model_gym_freeze"/>
+        <field name="domain_force">['|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_freeze_all" model="ir.rule">
+        <field name="name">gym.freeze: all</field>
+        <field name="model_id" ref="model_gym_freeze"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_locker_company" model="ir.rule">
+        <field name="name">gym.locker: own companies</field>
+        <field name="model_id" ref="model_gym_locker"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_equipment_company" model="ir.rule">
+        <field name="name">gym.equipment: own companies</field>
+        <field name="model_id" ref="model_gym_equipment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_equipment_log_company" model="ir.rule">
+        <field name="name">gym.equipment.log: own companies</field>
+        <field name="model_id" ref="model_gym_equipment_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_lead_company" model="ir.rule">
+        <field name="name">gym.lead: own companies</field>
+        <field name="model_id" ref="model_gym_lead"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_instalment_company" model="ir.rule">
+        <field name="name">gym.instalment: own companies</field>
+        <field name="model_id" ref="model_gym_instalment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_topup_plan_company" model="ir.rule">
+        <field name="name">gym.topup.plan: own companies</field>
+        <field name="model_id" ref="model_gym_topup_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_credit_company" model="ir.rule">
+        <field name="name">gym.credit: own companies</field>
+        <field name="model_id" ref="model_gym_credit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_credit_use_company" model="ir.rule">
+        <field name="name">gym.credit.use: own companies</field>
+        <field name="model_id" ref="model_gym_credit_use"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_gift_card_company" model="ir.rule">
+        <field name="name">gym.gift.card: own companies</field>
+        <field name="model_id" ref="model_gym_gift_card"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_package_company" model="ir.rule">
+        <field name="name">gym.package: own companies</field>
+        <field name="model_id" ref="model_gym_package"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_package_line_company" model="ir.rule">
+        <field name="name">gym.package.line: own companies</field>
+        <field name="model_id" ref="model_gym_package_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_member_package_company" model="ir.rule">
+        <field name="name">gym.member.package: own companies</field>
+        <field name="model_id" ref="model_gym_member_package"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_member_package_line_company" model="ir.rule">
+        <field name="name">gym.member.package.line: own companies</field>
+        <field name="model_id" ref="model_gym_member_package_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_membership_plan_company" model="ir.rule">
+        <field name="name">gym.membership.plan: own companies</field>
+        <field name="model_id" ref="model_gym_membership_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_membership_company" model="ir.rule">
+        <field name="name">gym.membership: own companies</field>
+        <field name="model_id" ref="model_gym_membership"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_membership_own" model="ir.rule">
+        <field name="name">gym.membership: own work</field>
+        <field name="model_id" ref="model_gym_membership"/>
+        <field name="domain_force">['|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_membership_all" model="ir.rule">
+        <field name="name">gym.membership: all</field>
+        <field name="model_id" ref="model_gym_membership"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_offer_company" model="ir.rule">
+        <field name="name">gym.offer: own companies</field>
+        <field name="model_id" ref="model_gym_offer"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_booking_company" model="ir.rule">
+        <field name="name">gym.booking: own companies</field>
+        <field name="model_id" ref="model_gym_booking"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_booking_own" model="ir.rule">
+        <field name="name">gym.booking: own work</field>
+        <field name="model_id" ref="model_gym_booking"/>
+        <field name="domain_force">['|', ('line_ids.staff_id.user_id', '=', user.id), ('line_ids.staff2_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_booking_all" model="ir.rule">
+        <field name="name">gym.booking: all</field>
+        <field name="model_id" ref="model_gym_booking"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_booking_line_company" model="ir.rule">
+        <field name="name">gym.booking.line: own companies</field>
+        <field name="model_id" ref="model_gym_booking_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_booking_line_own" model="ir.rule">
+        <field name="name">gym.booking.line: own work</field>
+        <field name="model_id" ref="model_gym_booking_line"/>
+        <field name="domain_force">['|', ('staff_id.user_id', '=', user.id), ('staff2_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_booking_line_all" model="ir.rule">
+        <field name="name">gym.booking.line: all</field>
+        <field name="model_id" ref="model_gym_booking_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+    </record>
+    <record id="rule_gym_waiting_company" model="ir.rule">
+        <field name="name">gym.waiting: own companies</field>
+        <field name="model_id" ref="model_gym_waiting"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_bill_company" model="ir.rule">
+        <field name="name">gym.bill: own companies</field>
+        <field name="model_id" ref="model_gym_bill"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_bill_line_company" model="ir.rule">
+        <field name="name">gym.bill.line: own companies</field>
+        <field name="model_id" ref="model_gym_bill_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_pay_plan_company" model="ir.rule">
+        <field name="name">gym.pay.plan: own companies</field>
+        <field name="model_id" ref="model_gym_pay_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_pay_rule_company" model="ir.rule">
+        <field name="name">gym.pay.rule: own companies</field>
+        <field name="model_id" ref="model_gym_pay_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_pay_slab_company" model="ir.rule">
+        <field name="name">gym.pay.slab: own companies</field>
+        <field name="model_id" ref="model_gym_pay_slab"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_commission_company" model="ir.rule">
+        <field name="name">gym.commission: own companies</field>
+        <field name="model_id" ref="model_gym_commission"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_commission_own" model="ir.rule">
+        <field name="name">gym.commission: own work</field>
+        <field name="model_id" ref="model_gym_commission"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_commission_all" model="ir.rule">
+        <field name="name">gym.commission: all</field>
+        <field name="model_id" ref="model_gym_commission"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_manager'))]"/>
+    </record>
+    <record id="rule_gym_target_company" model="ir.rule">
+        <field name="name">gym.target: own companies</field>
+        <field name="model_id" ref="model_gym_target"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_target_own" model="ir.rule">
+        <field name="name">gym.target: own work</field>
+        <field name="model_id" ref="model_gym_target"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_target_all" model="ir.rule">
+        <field name="name">gym.target: all</field>
+        <field name="model_id" ref="model_gym_target"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_manager'))]"/>
+    </record>
+    <record id="rule_gym_target_step_company" model="ir.rule">
+        <field name="name">gym.target.step: own companies</field>
+        <field name="model_id" ref="model_gym_target_step"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_target_step_own" model="ir.rule">
+        <field name="name">gym.target.step: own work</field>
+        <field name="model_id" ref="model_gym_target_step"/>
+        <field name="domain_force">[('target_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_target_step_all" model="ir.rule">
+        <field name="name">gym.target.step: all</field>
+        <field name="model_id" ref="model_gym_target_step"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_manager'))]"/>
+    </record>
+    <record id="rule_gym_pay_statement_company" model="ir.rule">
+        <field name="name">gym.pay.statement: own companies</field>
+        <field name="model_id" ref="model_gym_pay_statement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_pay_statement_own" model="ir.rule">
+        <field name="name">gym.pay.statement: own work</field>
+        <field name="model_id" ref="model_gym_pay_statement"/>
+        <field name="domain_force">[('staff_id.user_id', '=', user.id), ('state', '!=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_pay_statement_all" model="ir.rule">
+        <field name="name">gym.pay.statement: all</field>
+        <field name="model_id" ref="model_gym_pay_statement"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_manager'))]"/>
+    </record>
+    <record id="rule_gym_pay_statement_line_company" model="ir.rule">
+        <field name="name">gym.pay.statement.line: own companies</field>
+        <field name="model_id" ref="model_gym_pay_statement_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_pay_statement_line_own" model="ir.rule">
+        <field name="name">gym.pay.statement.line: own work</field>
+        <field name="model_id" ref="model_gym_pay_statement_line"/>
+        <field name="domain_force">[('statement_id.staff_id.user_id', '=', user.id), ('statement_id.state', '!=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_pay_statement_line_all" model="ir.rule">
+        <field name="name">gym.pay.statement.line: all</field>
+        <field name="model_id" ref="model_gym_pay_statement_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_manager'))]"/>
+    </record>
+    <record id="rule_gym_advance_company" model="ir.rule">
+        <field name="name">gym.advance: own companies</field>
+        <field name="model_id" ref="model_gym_advance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_gym_advance_own" model="ir.rule">
+        <field name="name">gym.advance: own work</field>
+        <field name="model_id" ref="model_gym_advance"/>
+        <field name="domain_force">[('staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_staff'))]"/>
+    </record>
+    <record id="rule_gym_advance_all" model="ir.rule">
+        <field name="name">gym.advance: all</field>
+        <field name="model_id" ref="model_gym_advance"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_manager'))]"/>
+    </record>
+    <record id="rule_account_move_gym_only" model="ir.rule">
+        <field name="name">account.move: gym bills only</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">[('gym_bill_id', '!=', False)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_account_move_line_gym_only" model="ir.rule">
+        <field name="name">account.move.line: gym bills only</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="domain_force">[('move_id.gym_bill_id', '!=', False)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_account_payment_gym_only" model="ir.rule">
+        <field name="name">account.payment: gym bills only</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="domain_force">[('gym_bill_id', '!=', False)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_gym.group_gym_reception'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <!-- Odoo has no such rule of its own for payments: without it the reception rule above would also limit
+         accountants and administrators. Odoo does have them for account.move and account.move.line. -->
+    <record id="rule_account_payment_accounting_all" model="ir.rule">
+        <field name="name">account.payment: all for accounting roles</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>
