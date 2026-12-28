@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gym_branch_list" model="ir.ui.view">
+        <field name="name">gym.branch.list</field>
+        <field name="model">gym.branch</field>
+        <field name="arch" type="xml">
+<list><field name="sequence" widget="handle"/><field name="name"/><field name="phone"/><field name="open_from" widget="float_time"/><field name="open_to" widget="float_time"/><field name="tz" optional="hide"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_gym_branch_form" model="ir.ui.view">
+        <field name="name">gym.branch.form</field>
+        <field name="model">gym.branch</field>
+        <field name="arch" type="xml">
+<form><sheet>
+    <field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="active" invisible="1"/>
+    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+    <div class="oe_title"><h1><field name="name" placeholder="Branch name"/></h1></div>
+    <group>
+        <group string="Hours">
+            <label for="open_from" string="Open"/><div><field name="open_from" widget="float_time" class="oe_inline"/> to <field name="open_to" widget="float_time" class="oe_inline"/></div>
+            <field name="open_mon"/><field name="open_tue"/><field name="open_wed"/><field name="open_thu"/><field name="open_fri"/><field name="open_sat"/><field name="open_sun"/>
+        </group>
+        <group string="Place">
+            <field name="phone"/><field name="tz"/><field name="slot_minutes"/><field name="location_id" options="{'no_create': True}" placeholder="Main warehouse"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+        </group>
+    </group>
+    <notebook>
+        <page string="Rooms and Areas" name="rooms"><field name="room_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="places" width="150px"/></list></field></page>
+        <page string="House Rules" name="rules"><group>
+            <group string="Discounts and Cancellations"><field name="discount_limit"/><field name="cancel_hours"/><field name="fee_percent"/><field name="fee_tax_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="remind_email"/></group>
+            <group string="Entry"><field name="block_days"/><field name="need_waiver"/><field name="risk_days"/><field name="away_days"/><field name="weeks_ahead"/></group>
+            <group string="Loyalty"><field name="cashback_percent"/><field name="cashback_days" invisible="not cashback_percent"/><field name="referral_bonus"/><field name="referral_days" invisible="not referral_bonus"/><field name="lapsed_days"/></group>
+        </group></page>
+        <page string="Staff Pay" name="pay"><group><field name="pay_account_id" options="{'no_create': True}"/><field name="pay_journal_id" options="{'no_create': True}" placeholder="First miscellaneous journal"/></group>
+            <p class="text-muted">A confirmed pay statement books the earnings on the staff cost account and as an amount owed to the person.</p></page>
+    </notebook>
+</sheet></form>
+        </field>
+    </record>
+    <record id="action_gym_branch" model="ir.actions.act_window">
+        <field name="name">Branches</field><field name="res_model">gym.branch</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first branch</p><p>Each branch has its own hours, rooms, stock and rules.</p></field>
+    </record>
+    <record id="view_gym_grade_list" model="ir.ui.view">
+        <field name="name">gym.grade.list</field>
+        <field name="model">gym.grade</field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="action_gym_grade" model="ir.actions.act_window">
+        <field name="name">Grades</field><field name="res_model">gym.grade</field><field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a grade, such as Trainer, Senior or Master</p><p>A session can have its own price and duration for each grade.</p></field>
+    </record>
+    <record id="view_gym_skill_list" model="ir.ui.view">
+        <field name="name">gym.skill.list</field>
+        <field name="model">gym.skill</field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="name"/><field name="color" widget="color_picker"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="action_gym_skill" model="ir.actions.act_window">
+        <field name="name">Skills</field><field name="res_model">gym.skill</field><field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a skill, such as Yoga or Rehabilitation</p><p>Sessions and classes that need a skill can only be booked with people who have it.</p></field>
+    </record>
+    <record id="view_gym_service_category_list" model="ir.ui.view">
+        <field name="name">gym.service.category.list</field>
+        <field name="model">gym.service.category</field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="color" widget="color_picker"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="action_gym_service_category" model="ir.actions.act_window">
+        <field name="name">Categories</field><field name="res_model">gym.service.category</field><field name="view_mode">list</field>
+    </record>
+    <record id="view_gym_tag_list" model="ir.ui.view">
+        <field name="name">gym.tag.list</field>
+        <field name="model">gym.tag</field>
+        <field name="arch" type="xml">
+<list editable="bottom"><field name="name"/><field name="color" widget="color_picker"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="action_gym_tag" model="ir.actions.act_window">
+        <field name="name">Member Tags</field><field name="res_model">gym.tag</field><field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gym_member_list" model="ir.ui.view">
+        <field name="name">gym.member.list</field>
+        <field name="model">gym.member</field>
+        <field name="arch" type="xml">
+<list><field name="name"/><field name="phone"/><field name="email" optional="hide"/><field name="status" widget="badge" decoration-success="status == 'active'" decoration-info="status in ('next', 'frozen')" decoration-danger="status == 'ended'"/><field name="member_until"/><field name="last_entry" optional="show"/><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/><field name="staff_id" optional="hide"/><field name="entry_count" optional="hide"/><field name="due_date" optional="hide" decoration-danger="due_date and due_date &lt; current_date"/><field name="credit_total" optional="hide"/><field name="owes" optional="hide" decoration-danger="owes &gt; 0"/><field name="family_id" optional="hide"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_gym_member_kanban" model="ir.ui.view">
+        <field name="name">gym.member.kanban</field>
+        <field name="model">gym.member</field>
+        <field name="arch" type="xml">
+<kanban><templates><t t-name="card"><b><field name="name"/></b><div><field name="phone"/></div><div class="text-muted"><field name="status"/><t t-if="record.member_until.raw_value">, <field name="member_until"/></t></div><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/></t></templates></kanban>
+        </field>
+    </record>
+    <record id="view_gym_member_form" model="ir.ui.view">
+        <field name="name">gym.member.form</field>
+        <field name="model">gym.member</field>
+        <field name="arch" type="xml">
+<form><field name="blocked" invisible="1"/><field name="is_manager" invisible="1"/>
+    <header>
+        <button name="action_join" string="Join or Renew" type="object" class="btn-primary" groups="scidecs_gym.group_gym_reception"/>
+        <button name="action_book" string="Book Trainer" type="object" groups="scidecs_gym.group_gym_reception"/>
+        <button name="action_book_class" string="Book a Class" type="object" groups="scidecs_gym.group_gym_reception"/>
+        <button name="action_new_bill" string="New Bill" type="object" groups="scidecs_gym.group_gym_reception"/>
+        <button name="action_topup" string="Add Credit" type="object" groups="scidecs_gym.group_gym_reception"/>
+        <button name="%(action_gym_credit_change)d" string="Change Credit" type="action" context="{'default_member_id': id}" groups="scidecs_gym.group_gym_manager"/>
+        <button name="action_card" string="Print Card" type="object" groups="scidecs_gym.group_gym_reception"/>
+        <button name="action_new_number" string="New Card Number" type="object" groups="scidecs_gym.group_gym_reception" confirm="The old card stops working. Continue?"/>
+        <button name="action_whatsapp" string="WhatsApp" type="object" invisible="not phone"/>
+    </header>
+    <div class="alert alert-danger mb-0" role="alert" groups="scidecs_gym.group_gym_reception" invisible="not blocked">No entry. <field name="blocked_why" readonly="1" nolabel="1" class="oe_inline"/></div>
+    <div class="alert alert-warning mb-0" role="status" invisible="not health_alert">Health: <field name="health_alert" readonly="1" nolabel="1" class="oe_inline"/></div>
+    <div class="alert alert-danger mb-0" role="alert" invisible="not late_days">Payment is <field name="late_days" readonly="1" nolabel="1" class="oe_inline"/> days overdue.</div>
+    <div class="alert alert-warning mb-0" role="status" invisible="not duplicate_count">Another member has this phone number. <button name="action_view_duplicates" string="Show" type="object" class="btn-link p-0"/></div>
+    <sheet>
+    <field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="active" invisible="1"/><field name="duplicate_count" invisible="1"/>
+    <div class="oe_button_box" name="button_box">
+        <button name="action_view_entries" type="object" class="oe_stat_button" groups="scidecs_gym.group_gym_reception"><field name="entry_count" widget="statinfo" string="Visits"/></button>
+        <button name="action_view_visits" type="object" class="oe_stat_button"><field name="visit_count" widget="statinfo" string="Sessions"/></button>
+        <button name="action_view_classes" type="object" class="oe_stat_button"><div class="o_stat_info"><span class="o_stat_text">Classes</span></div></button>
+        <button name="action_view_measures" type="object" class="oe_stat_button"><div class="o_stat_info"><span class="o_stat_text">Progress</span></div></button>
+        <button name="action_view_bills" type="object" class="oe_stat_button" groups="scidecs_gym.group_gym_reception"><div class="o_stat_info"><span class="o_stat_value"><field name="spent" widget="monetary"/></span><span class="o_stat_text">Spent</span></div></button>
+        <button name="action_view_credit" type="object" class="oe_stat_button" groups="scidecs_gym.group_gym_reception"><div class="o_stat_info"><span class="o_stat_value"><field name="credit_total" widget="monetary"/></span><span class="o_stat_text">Credit</span></div></button>
+    </div>
+    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+    <div class="oe_title"><h1><field name="name" placeholder="Name"/></h1><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" placeholder="Tags"/></div>
+    <group>
+        <group><field name="phone" widget="phone" placeholder="With country code"/><field name="email" widget="email"/><field name="gender"/><field name="birthday"/><field name="emergency_name"/><field name="emergency_phone" widget="phone"/></group>
+        <group><field name="status"/><field name="member_until" invisible="not member_until"/><field name="card_code"/><field name="branch_id"/><field name="staff_id"/><field name="prefer_gender"/><field name="family_id"/><field name="marketing_ok"/><field name="source"/><field name="referred_by_id" invisible="source != 'referral' and not referred_by_id"/><field name="company_id" groups="base.group_multi_company"/></group>
+    </group>
+    <notebook>
+        <page string="Membership" name="membership">
+            <field name="membership_ids" readonly="1"><list decoration-muted="state in ('ended', 'cancelled')"><field name="plan_id"/><field name="date_from"/><field name="date_to"/><field name="how"/><field name="state" widget="badge"/><button name="action_open" string="Open" type="object"/></list></field>
+            <separator string="Packages"/><field name="package_ids" readonly="1"><list><field name="name"/><field name="date"/><field name="expiry"/><field name="sessions"/><field name="left"/><field name="state" widget="badge"/></list></field></page>
+        <page string="Health and Waiver" name="health"><group><group string="Health Questions"><field name="health_heart"/><field name="health_chest"/><field name="health_dizzy"/><field name="health_joint"/><field name="health_medicine"/><field name="health_pregnant"/><field name="health_notes"/></group>
+            <group string="Waiver"><field name="waiver_date"/><field name="waiver_signature" widget="signature" options="{'full_name': 'name'}"/></group></group></page>
+        <page string="Goals" name="goals"><group><group><field name="goal"/><field name="goal_weight"/></group><group><field name="goal_fat"/><field name="goal_date"/></group></group>
+            <field name="measure_ids"><list editable="top"><field name="company_id" column_invisible="1"/><field name="date"/><field name="height"/><field name="weight"/><field name="bmi"/><field name="fat"/><field name="waist" optional="show"/><field name="muscle" optional="hide"/><field name="chest" optional="hide"/><field name="hips" optional="hide"/><field name="arm" optional="hide"/><field name="thigh" optional="hide"/><field name="rest_pulse" optional="hide"/><field name="change"/><field name="to_goal" optional="show"/><field name="staff_id" options="{'no_create': True}"/></list></field></page>
+        <page string="Training and Diet" name="training"><field name="workout_ids" readonly="1"><list><field name="name"/><field name="staff_id"/><field name="date_from"/><field name="date_to"/><button name="action_print" string="Print" type="object"/></list></field>
+            <separator string="Diet Plans"/><field name="diet_ids" readonly="1"><list><field name="name"/><field name="staff_id"/><field name="date"/><button name="action_print" string="Print" type="object"/></list></field></page>
+        <page string="Money" name="money" groups="scidecs_gym.group_gym_reception"><group><group><field name="credit_paid"/><field name="credit_bonus"/></group><group><field name="owes"/><field name="pay_later_limit" readonly="not is_manager"/><field name="is_manager" invisible="1"/></group><group><field name="blocked" readonly="not is_manager"/><field name="blocked_why" invisible="not blocked" readonly="not is_manager"/></group></group></page>
+        <page string="History" name="history"><group><group><field name="member_since"/><field name="last_entry"/><field name="first_visit"/><field name="last_visit"/></group><group><field name="due_date"/><field name="no_show_count"/></group></group></page>
+    </notebook>
+    </sheet><chatter/></form>
+        </field>
+    </record>
+    <record id="view_gym_member_search" model="ir.ui.view">
+        <field name="name">gym.member.search</field>
+        <field name="model">gym.member</field>
+        <field name="arch" type="xml">
+<search><field name="name" filter_domain="['|', '|', '|', ('name', 'ilike', self), ('phone', 'ilike', self), ('email', 'ilike', self), ('card_code', '=', self)]"/><field name="tag_ids"/><field name="family_id"/><field name="staff_id"/>
+    <filter name="current" string="Members Now" domain="[('member_until', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+    <filter name="ended" string="Membership Ended" domain="[('member_until', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+    <filter name="lapsed" string="Not Seen for 14 Days" domain="[('member_until', '&gt;=', context_today().strftime('%Y-%m-%d')), ('last_entry', '&lt;', (context_today() - datetime.timedelta(days=14)).strftime('%Y-%m-%d'))]"/>
+    <separator/><filter name="due" string="Due Again" domain="[('due_date', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+    <filter name="no_show" string="Did Not Come Before" domain="[('no_show_count', '&gt;', 0)]"/>
+    <separator/><filter name="messages" string="Agreed to Messages" domain="[('marketing_ok', '=', True)]"/>
+    <separator/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/><group><filter name="by_staff" string="Trainer" context="{'group_by': 'staff_id'}"/><filter name="by_source" string="Found Us Through" context="{'group_by': 'source'}"/><filter name="by_branch" string="Branch" context="{'group_by': 'branch_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_gym_member" model="ir.actions.act_window">
+        <field name="name">Members</field><field name="res_model">gym.member</field><field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first member</p><p>Membership, visits, health, goals, training and credit are kept together here.</p></field>
+    </record>
+    <record id="action_gym_member_due" model="ir.actions.act_window">
+        <field name="name">Due Again</field><field name="res_model">gym.member</field><field name="view_mode">list,form</field>
+        <field name="domain">[('due_date', '!=', False)]</field>
+        <field name="context">{'search_default_due': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nobody is due</p><p>Set Due Again After on a session, such as an assessment, and members appear here when it is time for the next visit.</p></field>
+    </record>
+    <record id="view_gym_family_list" model="ir.ui.view">
+        <field name="name">gym.family.list</field>
+        <field name="model">gym.family</field>
+        <field name="arch" type="xml">
+<list><field name="name"/><field name="kind"/><field name="payer_id"/><field name="member_ids" widget="many2many_tags"/><field name="discount"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_gym_family_form" model="ir.ui.view">
+        <field name="name">gym.family.form</field>
+        <field name="model">gym.family</field>
+        <field name="arch" type="xml">
+<form><sheet><field name="company_id" invisible="1"/>
+    <div class="oe_title"><h1><field name="name" placeholder="Family or group name"/></h1></div>
+    <group><group><field name="kind"/><field name="payer_id"/><field name="discount"/></group><group><field name="share_credit"/><field name="share_packages"/></group></group>
+    <p class="text-muted" invisible="kind != 'corporate'">Bills of the members are made out to the payer.</p>
+    <field name="member_ids" widget="many2many" domain="[('company_id', '=', company_id), ('family_id', '=', False)]"><list><field name="name"/><field name="phone"/><field name="last_visit"/></list></field>
+</sheet></form>
+        </field>
+    </record>
+    <record id="action_gym_family" model="ir.actions.act_window">
+        <field name="name">Families and Groups</field><field name="res_model">gym.family</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a family, a group of friends or a company</p><p>One person can pay, and credit, packages and discounts can be shared.</p></field>
+    </record>
+</odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="scidecs_gym.Desk">
+        <div class="o_gym_desk h-100 overflow-auto">
+            <t t-if="this.state.data">
+                <div t-if="this.state.data.empty" class="text-center p-5"><h2>No branch yet</h2><p class="text-muted">A gym manager can add one under Settings, Branches.</p></div>
+                <div t-elif="!this.state.data.has_plans" class="text-center p-5 mx-auto" style="max-width: 560px;">
+                    <img src="/scidecs_gym/static/description/icon.png" alt="" class="mb-3 mx-auto d-block" style="width: 72px;"/>
+                    <t t-if="this.state.data.manager">
+                        <h2>Start with your membership plans</h2>
+                        <p class="text-muted">Load common plans, classes, sessions and exercises, then set your prices. Or add your own under Settings.</p>
+                        <button class="btn btn-primary btn-lg" t-on-click="() => this.starter()">Load Starter List</button>
+                    </t>
+                    <t t-else=""><h2>Nothing to show yet</h2><p class="text-muted">Ask a gym manager to add membership plans.</p></t>
+                </div>
+                <div t-else="" class="o_gym_desk_in">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3" t-if="this.state.data.reception">
+                        <div class="o_gym_find flex-grow-1">
+                            <input type="search" class="form-control form-control-lg" placeholder="Scan a card, or type a name or phone number" aria-label="Find a member" autocomplete="off" t-att-value="this.state.text" t-on-input="(ev) => this.type(ev)" t-on-keydown="(ev) => this.key(ev)"/>
+                        </div>
+                        <button class="btn btn-primary btn-lg" t-on-click="() => this.join()">New Member</button>
+                        <button class="btn btn-secondary btn-lg" t-on-click="() => this.enquiry()">Enquiry</button>
+                        <button class="btn btn-secondary btn-lg" t-on-click="() => this.book()">Book Trainer</button>
+                        <select t-if="this.state.data.branches.length gt 1" class="form-select form-select-lg w-auto" aria-label="Branch" t-on-change="(ev) => this.pickBranch(ev)">
+                            <t t-foreach="this.state.data.branches" t-as="b" t-key="b.id"><option t-att-value="b.id" t-att-selected="b.id === this.state.data.branch_id" t-out="b.name"/></t>
+                        </select>
+                    </div>
+
+                    <div t-if="this.state.searched" class="mb-4">
+                        <div t-if="!this.state.people.length" class="o_gym_card p-4 text-muted">Nobody found. Use New Member to add someone.</div>
+                        <div class="o_gym_people" t-attf-class="{{this.state.people.length === 1 ? 'o_gym_one' : ''}}">
+                            <t t-foreach="this.state.people" t-as="p" t-key="p.id">
+                                <div class="o_gym_card o_gym_person" t-attf-class="{{p.ok ? 'o_gym_yes' : 'o_gym_no'}}">
+                                    <div class="d-flex gap-3">
+                                        <img t-if="p.image" class="o_gym_photo" alt="" t-attf-src="/web/image/gym.member/{{p.id}}/image_128"/>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                                <a href="#" class="o_gym_name" t-on-click.prevent="() => this.open('gym.member', p.id)" t-out="p.name"/>
+                                                <span class="o_gym_answer" t-if="p.ok">May come in</span>
+                                                <span class="o_gym_answer" t-else="">Stop</span>
+                                            </div>
+                                            <div class="text-muted"><t t-if="p.plan"><t t-out="p.plan"/>, until <t t-out="p.until"/></t><t t-if="p.plan and p.phone">, </t><t t-out="p.phone"/></div>
+                                            <div t-if="!p.ok" class="o_gym_why" t-out="p.why"/>
+                                            <div t-if="p.notes.length or p.health" class="o_gym_notes"><t t-foreach="p.notes" t-as="note" t-key="note"><span t-out="note"/></t><span t-if="p.health">Health: <t t-out="p.health"/></span></div>
+                                            <div t-if="p.inside" class="mt-1">Inside since <b t-out="p.since"/></div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-2 mt-3">
+                                        <button t-if="p.ok and !p.inside" class="btn btn-success" t-on-click="() => this.letIn(p)">Let In</button>
+                                        <button t-if="p.inside" class="btn btn-secondary" t-on-click="() => this.leave(p.inside, p)">Has Left</button>
+                                        <button t-if="!p.ok and this.fixLabel(p)" class="btn btn-primary" t-on-click="() => this.fix(p)" t-out="this.fixLabel(p)"/>
+                                        <button t-if="!p.ok and !p.inside and this.state.data.manager" class="btn btn-secondary" t-on-click="() => this.letIn(p, true)">Let In Anyway</button>
+                                        <button class="btn btn-secondary" t-on-click="() => this.window('Book a Class', 'gym.class.book', { default_member_id: p.id })">Book a Class</button>
+                                    </div>
+                                    <div t-if="p.guests" class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control w-auto" placeholder="Guest name" aria-label="Guest name" t-att-value="this.state.guest" t-on-input="(ev) => this.setGuest(ev)"/>
+                                        <button class="btn btn-secondary" t-on-click="() => this.bringGuest(p)">Add Guest (<t t-out="p.guests"/> left)</button>
+                                    </div>
+                                    <div t-if="p.classes.length or p.sessions.length" class="o_gym_next mt-3">
+                                        <t t-foreach="p.classes" t-as="c" t-key="c.id"><div><span t-out="c.text"/><span t-if="c.came" class="text-success"> here</span><button t-else="" class="btn btn-link p-0 ms-2" t-on-click="() => this.came(p, c)">Mark as Here</button></div></t>
+                                        <t t-foreach="p.sessions" t-as="s" t-key="s.id"><div><span t-out="s.text"/><button class="btn btn-link p-0 ms-2" t-on-click="() => this.open('gym.booking', s.id)">Open</button></div></t>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                        <button class="btn btn-link px-0 mt-2" t-on-click="() => this.clear()">Clear</button>
+                    </div>
+
+                    <div class="o_gym_numbers mb-4" t-if="this.state.data.stats.length">
+                        <t t-foreach="this.state.data.stats" t-as="s" t-key="s.key"><button class="o_gym_card" t-on-click="() => this.openList(s.key)"><b t-out="s.count"/><span t-out="s.label"/></button></t>
+                    </div>
+
+                    <div class="o_gym_two">
+                        <div class="o_gym_card p-3">
+                            <h3 class="h5 mb-3">Classes Today</h3>
+                            <p t-if="!this.state.data.classes.length" class="text-muted mb-0">No classes today.</p>
+                            <t t-foreach="this.state.data.classes" t-as="c" t-key="c.id">
+                                <button class="o_gym_line" t-attf-class="{{c.done or c.past ? 'o_gym_over' : ''}}" t-on-click="() => this.open('gym.class', c.id)">
+                                    <b class="o_gym_clock" t-out="c.clock"/>
+                                    <span class="flex-grow-1 min-w-0"><span class="d-block fw-bold" t-out="c.name"/><small t-attf-class="{{c.missing ? 'text-danger' : 'text-muted'}}"><t t-out="c.trainer"/><t t-if="c.room">, <t t-out="c.room"/></t></small></span>
+                                    <span class="text-end"><t t-out="c.taken"/>/<t t-out="c.capacity"/><small t-if="c.waiting" class="d-block text-muted"><t t-out="c.waiting"/> waiting</small><small t-if="c.past and !c.done" class="d-block text-danger">to close</small></span>
+                                </button>
+                            </t>
+                        </div>
+                        <div class="o_gym_card p-3" t-if="this.state.data.reception">
+                            <h3 class="h5 mb-3">Inside Now</h3>
+                            <p t-if="!this.state.data.inside.length" class="text-muted mb-0">Nobody yet.</p>
+                            <t t-foreach="this.state.data.inside" t-as="e" t-key="e.id">
+                                <div class="o_gym_line">
+                                    <b class="o_gym_clock" t-out="e.since"/>
+                                    <span class="flex-grow-1 min-w-0"><a href="#" class="d-block fw-bold" t-on-click.prevent="() => this.show(e.member_id)" t-out="e.name"/><small class="text-muted"><t t-if="e.guest">Guest</t><t t-else="" t-out="e.plan"/></small></span>
+                                    <button class="btn btn-link p-0" t-on-click="() => this.leave(e.id)">Has Left</button>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
