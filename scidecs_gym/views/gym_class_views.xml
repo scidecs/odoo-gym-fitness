@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gym_timetable_list" model="ir.ui.view">
+        <field name="name">gym.timetable.list</field>
+        <field name="model">gym.timetable</field>
+        <field name="arch" type="xml">
+<tree><field name="weekday"/><field name="hour_from" widget="float_time"/><field name="service_id"/><field name="minutes"/><field name="staff_id"/><field name="room_id"/><field name="capacity"/><field name="date_from" optional="hide"/><field name="date_to" optional="hide"/><field name="branch_id" optional="hide"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_gym_timetable_form" model="ir.ui.view">
+        <field name="name">gym.timetable.form</field>
+        <field name="model">gym.timetable</field>
+        <field name="arch" type="xml">
+<form><header><button name="action_plan" string="Plan Classes" type="object" class="btn-primary" invisible="not id"/></header><sheet><field name="company_id" invisible="1"/><field name="active" invisible="1"/><widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+    <group><group><field name="service_id" options="{'no_create': True}"/><field name="weekday"/><field name="hour_from" widget="float_time"/><field name="minutes"/><field name="capacity"/></group><group><field name="staff_id" options="{'no_create': True}"/><field name="room_id" options="{'no_create': True}"/><field name="branch_id" options="{'no_create': True}"/><field name="date_from"/><field name="date_to" placeholder="No end"/></group></group>
+    <p class="text-muted">Classes are planned some weeks ahead, as set on the branch. A change here also changes the classes that nobody has booked yet.</p></sheet></form>
+        </field>
+    </record>
+    <record id="view_gym_timetable_search" model="ir.ui.view">
+        <field name="name">gym.timetable.search</field>
+        <field name="model">gym.timetable</field>
+        <field name="arch" type="xml">
+<search><field name="service_id"/><field name="staff_id"/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/><group><filter name="by_day" string="Day" context="{'group_by': 'weekday'}"/><filter name="by_service" string="Class" context="{'group_by': 'service_id'}"/><filter name="by_staff" string="Trainer" context="{'group_by': 'staff_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_gym_timetable" model="ir.actions.act_window">
+        <field name="name">Weekly Timetable</field><field name="res_model">gym.timetable</field><field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add the first class of your week</p><p>The app plans the classes of the coming weeks from it.</p></field>
+    </record>
+    <record id="view_gym_class_calendar" model="ir.ui.view">
+        <field name="name">gym.class.calendar</field>
+        <field name="model">gym.class</field>
+        <field name="arch" type="xml">
+<calendar date_start="start" date_stop="end" color="staff_id" mode="week" event_open_popup="true" quick_create="0"><field name="service_id"/><field name="staff_id" filters="1"/><field name="room_id"/><field name="taken"/><field name="capacity"/></calendar>
+        </field>
+    </record>
+    <record id="view_gym_class_list" model="ir.ui.view">
+        <field name="name">gym.class.list</field>
+        <field name="model">gym.class</field>
+        <field name="arch" type="xml">
+<tree><field name="start"/><field name="service_id"/><field name="staff_id"/><field name="room_id" optional="show"/><field name="taken" sum="Total"/><field name="capacity"/><field name="waiting" optional="show"/><field name="came" sum="Total" optional="show"/><field name="fill" optional="hide"/><field name="branch_id" optional="hide"/><field name="state" widget="badge" decoration-info="state == 'planned'" decoration-success="state == 'done'" decoration-muted="state == 'cancelled'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_gym_class_form" model="ir.ui.view">
+        <field name="name">gym.class.form</field>
+        <field name="model">gym.class</field>
+        <field name="arch" type="xml">
+<form><header>
+        <button name="action_add_person" string="Add Person" type="object" class="btn-primary" invisible="state != 'planned' or not id" groups="scidecs_gym.group_gym_reception"/>
+        <button name="action_all_came" string="Everyone Came" type="object" invisible="state != 'planned' or not taken"/>
+        <button name="action_done" string="Finish Class" type="object" class="btn-primary" invisible="state != 'planned' or not id" confirm="Finish this class? People not marked as here are noted as no-shows."/>
+        <button name="action_cancel" string="Cancel Class" type="object" invisible="state != 'planned' or not id" groups="scidecs_gym.group_gym_reception" confirm="Cancel this class? Everyone gets their session back."/>
+        <button name="action_reopen" string="Reopen" type="object" invisible="state != 'done'" groups="scidecs_gym.group_gym_manager" confirm="Open this class again? The trainer's pay for it is taken back."/>
+        <field name="state" widget="statusbar" statusbar_visible="planned,done"/></header><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/>
+    <group><group><field name="service_id" options="{'no_create': True}" readonly="state != 'planned'"/><field name="start" readonly="state != 'planned'"/><field name="minutes" readonly="state != 'planned'"/><field name="capacity" readonly="state != 'planned'"/></group>
+        <group><field name="staff_id" options="{'no_create': True}" readonly="state != 'planned'"/><field name="planned_staff_id" invisible="not substitute"/><field name="substitute" invisible="1"/><field name="room_id" options="{'no_create': True}" readonly="state != 'planned'"/><field name="branch_id" options="{'no_create': True}" readonly="state != 'planned'"/><field name="taken"/><field name="waiting" invisible="not waiting"/><field name="came" invisible="state != 'done'"/></group></group>
+    <notebook><page string="People" name="people"><field name="booking_ids"><tree create="false" delete="false" edit="false" decoration-muted="state in ('cancelled', 'late')"><field name="member_id"/><field name="phone" optional="show"/><field name="health_alert" optional="show"/><field name="cover"/><field name="state" widget="badge" decoration-info="state == 'booked'" decoration-warning="state == 'waiting'" decoration-success="state == 'attended'" decoration-danger="state in ('no_show', 'late')" decoration-muted="state == 'cancelled'"/><field name="class_state" column_invisible="1"/><field name="to_bill" column_invisible="1"/>
+            <button name="action_came" string="Came" type="object" invisible="class_state != 'planned' or state not in ('booked', 'no_show')"/><button name="action_not_came" string="Did Not Come" type="object" invisible="class_state != 'planned' or state not in ('booked', 'attended')"/>
+            <button name="action_cancel" string="Cancel" type="object" groups="scidecs_gym.group_gym_reception" invisible="class_state != 'planned' or state not in ('booked', 'waiting')" confirm="Cancel this place?"/><button name="action_bill" string="Bill" type="object" groups="scidecs_gym.group_gym_reception" invisible="not to_bill"/>
+            <button name="action_forgive" string="Give Session Back" type="object" groups="scidecs_gym.group_gym_manager" invisible="state not in ('late', 'no_show')"/></tree></field></page>
+        <page string="Trainer's Pay" name="pay" groups="scidecs_gym.group_gym_manager" invisible="state != 'done'"><field name="commission_ids" readonly="1"><tree><field name="staff_id"/><field name="name"/><field name="rate"/><field name="amount" sum="Total"/><field name="currency_id" column_invisible="1"/></tree></field></page>
+        <page string="Note" name="note"><field name="note" nolabel="1"/></page></notebook>
+    </sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div></form>
+        </field>
+    </record>
+    <record id="view_gym_class_search" model="ir.ui.view">
+        <field name="name">gym.class.search</field>
+        <field name="model">gym.class</field>
+        <field name="arch" type="xml">
+<search><field name="service_id"/><field name="staff_id"/><filter name="today" string="Today" domain="[('start', '&gt;=', context_today().strftime('%Y-%m-%d')), ('start', '&lt;', (context_today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/><filter name="live" string="Not Cancelled" domain="[('state', '!=', 'cancelled')]"/><filter name="nobody" string="No Trainer" domain="[('staff_id', '=', False), ('state', '=', 'planned')]"/><filter name="sub" string="Replaced Trainer" domain="[('substitute', '=', True)]"/><group><filter name="by_service" string="Class" context="{'group_by': 'service_id'}"/><filter name="by_staff" string="Trainer" context="{'group_by': 'staff_id'}"/><filter name="by_day" string="Day" context="{'group_by': 'start:day'}"/><filter name="by_branch" string="Branch" context="{'group_by': 'branch_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="view_gym_class_pivot" model="ir.ui.view">
+        <field name="name">gym.class.pivot</field>
+        <field name="model">gym.class</field>
+        <field name="arch" type="xml">
+<pivot><field name="service_id" type="row"/><field name="start" interval="month" type="col"/><field name="fill" type="measure"/><field name="came" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="action_gym_class" model="ir.actions.act_window">
+        <field name="name">Classes</field><field name="res_model">gym.class</field><field name="view_mode">calendar,tree,form</field>
+        <field name="context">{'search_default_live': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No classes yet</p><p>Fill the weekly timetable first, or add a single class here.</p></field>
+    </record>
+    <record id="action_gym_class_report" model="ir.actions.act_window">
+        <field name="name">Class Attendance</field><field name="res_model">gym.class</field><field name="view_mode">pivot,tree,form</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+    </record>
+    <record id="view_gym_class_booking_list" model="ir.ui.view">
+        <field name="name">gym.class.booking.list</field>
+        <field name="model">gym.class.booking</field>
+        <field name="arch" type="xml">
+<tree default_order="start, asked_at, id" create="false" edit="false" delete="false"><field name="start"/><field name="service_id"/><field name="member_id"/><field name="staff_id"/><field name="cover"/><field name="state" widget="badge" decoration-info="state == 'booked'" decoration-warning="state == 'waiting'" decoration-success="state == 'attended'" decoration-danger="state in ('no_show', 'late')" decoration-muted="state == 'cancelled'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/><button name="action_open" string="Open" type="object"/></tree>
+        </field>
+    </record>
+    <record id="view_gym_class_booking_form" model="ir.ui.view">
+        <field name="name">gym.class.booking.form</field>
+        <field name="model">gym.class.booking</field>
+        <field name="arch" type="xml">
+<form create="false" edit="false" delete="false"><header><button name="action_whatsapp" string="WhatsApp" type="object" invisible="not phone"/><field name="state" widget="statusbar"/></header><sheet><field name="company_id" invisible="1"/><group><group><field name="member_id"/><field name="phone"/><field name="health_alert" invisible="not health_alert"/></group><group><field name="class_id"/><field name="staff_id"/><field name="cover"/><field name="membership_id" invisible="not membership_id"/><field name="package_line_id" invisible="not package_line_id"/><field name="moved_up" invisible="not moved_up"/></group></group></sheet></form>
+        </field>
+    </record>
+    <record id="view_gym_class_booking_search" model="ir.ui.view">
+        <field name="name">gym.class.booking.search</field>
+        <field name="model">gym.class.booking</field>
+        <field name="arch" type="xml">
+<search><field name="member_id"/><field name="service_id"/><field name="staff_id"/><filter name="next" string="Coming Up" domain="[('state', 'in', ('booked', 'waiting'))]"/><filter name="no_show" string="Did Not Come" domain="[('state', '=', 'no_show')]"/><filter name="waiting" string="Waiting" domain="[('state', '=', 'waiting')]"/><group><filter name="by_service" string="Class" context="{'group_by': 'service_id'}"/><filter name="by_member" string="Member" context="{'group_by': 'member_id'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_gym_class_booking" model="ir.actions.act_window">
+        <field name="name">Class Bookings</field><field name="res_model">gym.class.booking</field><field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_next': 1}</field>
+    </record>
+</odoo>
