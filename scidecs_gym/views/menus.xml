@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_gym_desk" model="ir.actions.client">
+        <field name="name">Front Desk</field>
+        <field name="tag">scidecs_gym.desk</field>
+    </record>
+    <record id="action_gym_board" model="ir.actions.client">
+        <field name="name">Trainer Board</field>
+        <field name="tag">scidecs_gym.board</field>
+    </record>
+    <menuitem id="menu_scidecs_gym_root" name="Gym &amp; Fitness" sequence="90"
+              web_icon="scidecs_gym,static/description/icon.png" groups="group_gym_staff"/>
+    <menuitem id="menu_gym_desk" name="Front Desk" parent="menu_scidecs_gym_root" action="action_gym_desk" sequence="1"/>
+    <menuitem id="menu_gym_members" name="Members" parent="menu_scidecs_gym_root" sequence="5"/>
+    <menuitem id="menu_gym_member" name="Members" parent="menu_gym_members" action="action_gym_member" sequence="1"/>
+    <menuitem id="menu_gym_join" name="Join or Renew" parent="menu_gym_members" action="action_gym_join" sequence="2" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_membership" name="Memberships" parent="menu_gym_members" action="action_gym_membership" sequence="3" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_member_package" name="Packages Sold" parent="menu_gym_members" action="action_gym_member_package" sequence="4" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_entry" name="Visits" parent="menu_gym_members" action="action_gym_entry" sequence="5" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_lead" name="Enquiries" parent="menu_gym_members" action="action_gym_lead" sequence="6" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_family" name="Families and Companies" parent="menu_gym_members" action="action_gym_family" sequence="7" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_due" name="Due Again" parent="menu_gym_members" action="action_gym_member_due" sequence="8" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_locker" name="Lockers" parent="menu_gym_members" action="action_gym_locker" sequence="9" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_classes" name="Classes" parent="menu_scidecs_gym_root" sequence="10"/>
+    <menuitem id="menu_gym_class" name="Classes" parent="menu_gym_classes" action="action_gym_class" sequence="1"/>
+    <menuitem id="menu_gym_class_book" name="Book a Class" parent="menu_gym_classes" action="action_gym_class_book" sequence="2" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_class_booking" name="Class Bookings" parent="menu_gym_classes" action="action_gym_class_booking" sequence="3"/>
+    <menuitem id="menu_gym_timetable" name="Weekly Timetable" parent="menu_gym_classes" action="action_gym_timetable" sequence="4" groups="group_gym_manager"/>
+    <menuitem id="menu_gym_training" name="Training" parent="menu_scidecs_gym_root" sequence="15"/>
+    <menuitem id="menu_gym_board" name="Trainer Board" parent="menu_gym_training" action="action_gym_board" sequence="1"/>
+    <menuitem id="menu_gym_calendar" name="Training Calendar" parent="menu_gym_training" action="action_gym_booking_line" sequence="2"/>
+    <menuitem id="menu_gym_booking" name="Bookings" parent="menu_gym_training" action="action_gym_booking" sequence="3"/>
+    <menuitem id="menu_gym_waiting" name="Waiting List" parent="menu_gym_training" action="action_gym_waiting" sequence="4" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_workout" name="Workout Plans" parent="menu_gym_training" action="action_gym_workout" sequence="5"/>
+    <menuitem id="menu_gym_diet" name="Diet Plans" parent="menu_gym_training" action="action_gym_diet" sequence="6"/>
+    <menuitem id="menu_gym_measure" name="Progress" parent="menu_gym_training" action="action_gym_measure" sequence="7"/>
+    <menuitem id="menu_gym_exercise" name="Exercises" parent="menu_gym_training" action="action_gym_exercise" sequence="8"/>
+    <menuitem id="menu_gym_sales" name="Billing" parent="menu_scidecs_gym_root" sequence="20" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_bill" name="Bills" parent="menu_gym_sales" action="action_gym_bill" sequence="1"/>
+    <menuitem id="menu_gym_instalment" name="Payments Due" parent="menu_gym_sales" action="action_gym_instalment" sequence="2"/>
+    <menuitem id="menu_gym_topup" name="Add Credit" parent="menu_gym_sales" action="action_gym_topup" sequence="3"/>
+    <menuitem id="menu_gym_credit" name="Member Credit" parent="menu_gym_sales" action="action_gym_credit" sequence="4"/>
+    <menuitem id="menu_gym_gift" name="Gift Cards" parent="menu_gym_sales" action="action_gym_gift_card" sequence="5"/>
+    <menuitem id="menu_gym_gift_sell" name="Sell Gift Card" parent="menu_gym_sales" action="action_gym_gift_sell" sequence="6"/>
+    <menuitem id="menu_gym_gift_claim" name="Use Gift Card" parent="menu_gym_sales" action="action_gym_gift_claim" sequence="7"/>
+    <menuitem id="menu_gym_staff" name="Team" parent="menu_scidecs_gym_root" sequence="25"/>
+    <menuitem id="menu_gym_staff_list" name="Staff" parent="menu_gym_staff" action="action_gym_staff" sequence="1"/>
+    <menuitem id="menu_gym_off" name="Time Off" parent="menu_gym_staff" action="action_gym_time_off" sequence="2" groups="group_gym_reception"/>
+    <menuitem id="menu_gym_commission" name="Earnings" parent="menu_gym_staff" action="action_gym_commission" sequence="3"/>
+    <menuitem id="menu_gym_target" name="Targets" parent="menu_gym_staff" action="action_gym_target" sequence="4"/>
+    <menuitem id="menu_gym_statement" name="Pay Statements" parent="menu_gym_staff" action="action_gym_pay_statement" sequence="5"/>
+    <menuitem id="menu_gym_advance" name="Advances" parent="menu_gym_staff" action="action_gym_advance" sequence="6" groups="group_gym_manager"/>
+    <menuitem id="menu_gym_advance_give" name="Give Advance" parent="menu_gym_staff" action="action_gym_staff_payment" sequence="7" groups="group_gym_manager"/>
+    <menuitem id="menu_gym_reports" name="Reports" parent="menu_scidecs_gym_root" sequence="30" groups="group_gym_manager"/>
+    <menuitem id="menu_gym_sales_report" name="Sales" parent="menu_gym_reports" action="action_gym_bill_line" sequence="1"/>
+    <menuitem id="menu_gym_member_report" name="Joined, Renewed and Left" parent="menu_gym_reports" action="action_gym_membership_report" sequence="2"/>
+    <menuitem id="menu_gym_entry_report" name="Busy Hours" parent="menu_gym_reports" action="action_gym_entry_report" sequence="3"/>
+    <menuitem id="menu_gym_class_report" name="Class Attendance" parent="menu_gym_reports" action="action_gym_class_report" sequence="4"/>
+    <menuitem id="menu_gym_offers" name="Plans and Offers" parent="menu_scidecs_gym_root" sequence="35" groups="group_gym_manager"/>
+    <menuitem id="menu_gym_plan" name="Membership Plans" parent="menu_gym_offers" action="action_gym_membership_plan" sequence="1"/>
+    <menuitem id="menu_gym_package" name="Packages" parent="menu_gym_offers" action="action_gym_package" sequence="2"/>
+    <menuitem id="menu_gym_offer" name="Offers" parent="menu_gym_offers" action="action_gym_offer" sequence="3"/>
+    <menuitem id="menu_gym_topup_plan" name="Top-up Plans" parent="menu_gym_offers" action="action_gym_topup_plan" sequence="4"/>
+    <menuitem id="menu_gym_config" name="Settings" parent="menu_scidecs_gym_root" sequence="90" groups="group_gym_manager"/>
+    <menuitem id="menu_gym_service" name="Sessions and Classes" parent="menu_gym_config" action="action_gym_service" sequence="1"/>
+    <menuitem id="menu_gym_category" name="Categories" parent="menu_gym_config" action="action_gym_service_category" sequence="2"/>
+    <menuitem id="menu_gym_skill" name="Skills" parent="menu_gym_config" action="action_gym_skill" sequence="3"/>
+    <menuitem id="menu_gym_grade" name="Grades" parent="menu_gym_config" action="action_gym_grade" sequence="4"/>
+    <menuitem id="menu_gym_pay_plan" name="Pay Plans" parent="menu_gym_config" action="action_gym_pay_plan" sequence="5"/>
+    <menuitem id="menu_gym_equipment" name="Equipment" parent="menu_gym_config" action="action_gym_equipment" sequence="6"/>
+    <menuitem id="menu_gym_tag" name="Member Tags" parent="menu_gym_config" action="action_gym_tag" sequence="7"/>
+    <menuitem id="menu_gym_branch" name="Branches" parent="menu_gym_config" action="action_gym_branch" sequence="8"/>
+</odoo>
