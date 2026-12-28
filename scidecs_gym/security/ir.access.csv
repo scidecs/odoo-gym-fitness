@@ -1,0 +1,177 @@
+id,name,model_id,group_id/id,operation,domain
+access_gym_usage_settings_settings,gym.usage.settings,gym.usage.settings,base.group_system,crud,
+access_gym_branch_staff,gym.branch,gym.branch,scidecs_gym.group_gym_staff,r,
+access_gym_branch_manager,gym.branch,gym.branch,scidecs_gym.group_gym_manager,crud,
+rule_gym_branch_company,gym.branch company,gym.branch,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_room_staff,gym.room,gym.room,scidecs_gym.group_gym_staff,r,
+access_gym_room_manager,gym.room,gym.room,scidecs_gym.group_gym_manager,crud,
+rule_gym_room_company,gym.room company,gym.room,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_grade_staff,gym.grade,gym.grade,scidecs_gym.group_gym_staff,r,
+access_gym_grade_manager,gym.grade,gym.grade,scidecs_gym.group_gym_manager,crud,
+rule_gym_grade_company,gym.grade company,gym.grade,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_skill_staff,gym.skill,gym.skill,scidecs_gym.group_gym_staff,r,
+access_gym_skill_manager,gym.skill,gym.skill,scidecs_gym.group_gym_manager,crud,
+rule_gym_skill_company,gym.skill company,gym.skill,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_staff_staff,gym.staff,gym.staff,scidecs_gym.group_gym_staff,r,
+access_gym_staff_manager,gym.staff,gym.staff,scidecs_gym.group_gym_manager,crud,
+rule_gym_staff_company,gym.staff company,gym.staff,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_shift_staff,gym.shift,gym.shift,scidecs_gym.group_gym_staff,r,
+access_gym_shift_manager,gym.shift,gym.shift,scidecs_gym.group_gym_manager,crud,
+rule_gym_shift_company,gym.shift company,gym.shift,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_time_off_staff,gym.time.off,gym.time.off,scidecs_gym.group_gym_staff,r,"[('staff_id.user_id', '=', user.id)]"
+access_gym_time_off_reception,gym.time.off,gym.time.off,scidecs_gym.group_gym_reception,crud,
+rule_gym_time_off_company,gym.time.off company,gym.time.off,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_service_category_staff,gym.service.category,gym.service.category,scidecs_gym.group_gym_staff,r,
+access_gym_service_category_manager,gym.service.category,gym.service.category,scidecs_gym.group_gym_manager,crud,
+rule_gym_service_category_company,gym.service.category company,gym.service.category,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_service_staff,gym.service,gym.service,scidecs_gym.group_gym_staff,r,
+access_gym_service_manager,gym.service,gym.service,scidecs_gym.group_gym_manager,crud,
+rule_gym_service_company,gym.service company,gym.service,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_service_grade_staff,gym.service.grade,gym.service.grade,scidecs_gym.group_gym_staff,r,
+access_gym_service_grade_manager,gym.service.grade,gym.service.grade,scidecs_gym.group_gym_manager,crud,
+rule_gym_service_grade_company,gym.service.grade company,gym.service.grade,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_tag_staff,gym.tag,gym.tag,scidecs_gym.group_gym_staff,r,
+access_gym_tag_reception,gym.tag,gym.tag,scidecs_gym.group_gym_reception,cru,
+access_gym_tag_manager,gym.tag,gym.tag,scidecs_gym.group_gym_manager,crud,
+rule_gym_tag_company,gym.tag company,gym.tag,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_family_staff,gym.family,gym.family,scidecs_gym.group_gym_staff,r,
+access_gym_family_reception,gym.family,gym.family,scidecs_gym.group_gym_reception,cru,
+access_gym_family_manager,gym.family,gym.family,scidecs_gym.group_gym_manager,crud,
+rule_gym_family_company,gym.family company,gym.family,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_member_staff,gym.member,gym.member,scidecs_gym.group_gym_staff,ru,"['|', '|', '|', ('staff_id.user_id', '=', user.id), ('line_ids.staff_id.user_id', '=', user.id), ('line_ids.staff2_id.user_id', '=', user.id), ('class_booking_ids.staff_id.user_id', '=', user.id)]"
+access_gym_member_reception,gym.member,gym.member,scidecs_gym.group_gym_reception,crud,
+rule_gym_member_company,gym.member company,gym.member,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_measure_staff,gym.measure,gym.measure,scidecs_gym.group_gym_staff,cru,"['|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]"
+access_gym_measure_reception,gym.measure,gym.measure,scidecs_gym.group_gym_reception,crud,
+rule_gym_measure_company,gym.measure company,gym.measure,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_exercise_staff,gym.exercise,gym.exercise,scidecs_gym.group_gym_staff,r,
+access_gym_exercise_reception,gym.exercise,gym.exercise,scidecs_gym.group_gym_reception,cru,
+access_gym_exercise_manager,gym.exercise,gym.exercise,scidecs_gym.group_gym_manager,crud,
+rule_gym_exercise_company,gym.exercise company,gym.exercise,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_workout_staff,gym.workout,gym.workout,scidecs_gym.group_gym_staff,crud,"['|', ('template', '=', True), '|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]"
+access_gym_workout_reception,gym.workout,gym.workout,scidecs_gym.group_gym_reception,crud,
+rule_gym_workout_company,gym.workout company,gym.workout,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_workout_line_staff,gym.workout.line,gym.workout.line,scidecs_gym.group_gym_staff,crud,"['|', ('workout_id.template', '=', True), '|', '|', '|', ('workout_id.member_id.staff_id.user_id', '=', user.id), ('workout_id.member_id.line_ids.staff_id.user_id', '=', user.id), ('workout_id.member_id.line_ids.staff2_id.user_id', '=', user.id), ('workout_id.member_id.class_booking_ids.staff_id.user_id', '=', user.id)]"
+access_gym_workout_line_reception,gym.workout.line,gym.workout.line,scidecs_gym.group_gym_reception,crud,
+rule_gym_workout_line_company,gym.workout.line company,gym.workout.line,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_diet_staff,gym.diet,gym.diet,scidecs_gym.group_gym_staff,crud,"['|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]"
+access_gym_diet_reception,gym.diet,gym.diet,scidecs_gym.group_gym_reception,crud,
+rule_gym_diet_company,gym.diet company,gym.diet,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_diet_line_staff,gym.diet.line,gym.diet.line,scidecs_gym.group_gym_staff,crud,"['|', '|', '|', ('diet_id.member_id.staff_id.user_id', '=', user.id), ('diet_id.member_id.line_ids.staff_id.user_id', '=', user.id), ('diet_id.member_id.line_ids.staff2_id.user_id', '=', user.id), ('diet_id.member_id.class_booking_ids.staff_id.user_id', '=', user.id)]"
+access_gym_diet_line_reception,gym.diet.line,gym.diet.line,scidecs_gym.group_gym_reception,crud,
+rule_gym_diet_line_company,gym.diet.line company,gym.diet.line,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_timetable_staff,gym.timetable,gym.timetable,scidecs_gym.group_gym_staff,r,
+access_gym_timetable_manager,gym.timetable,gym.timetable,scidecs_gym.group_gym_manager,crud,
+rule_gym_timetable_company,gym.timetable company,gym.timetable,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_class_staff,gym.class,gym.class,scidecs_gym.group_gym_staff,ru,"['|', ('staff_id.user_id', '=', user.id), ('planned_staff_id.user_id', '=', user.id)]"
+access_gym_class_reception,gym.class,gym.class,scidecs_gym.group_gym_reception,crud,
+rule_gym_class_company,gym.class company,gym.class,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_class_booking_staff,gym.class.booking,gym.class.booking,scidecs_gym.group_gym_staff,r,"[('staff_id.user_id', '=', user.id)]"
+access_gym_class_booking_reception,gym.class.booking,gym.class.booking,scidecs_gym.group_gym_reception,r,
+rule_gym_class_booking_company,gym.class.booking company,gym.class.booking,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_entry_reception,gym.entry,gym.entry,scidecs_gym.group_gym_reception,r,
+access_gym_entry_manager,gym.entry,gym.entry,scidecs_gym.group_gym_manager,rud,
+rule_gym_entry_company,gym.entry company,gym.entry,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_freeze_staff,gym.freeze,gym.freeze,scidecs_gym.group_gym_staff,r,"['|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]"
+access_gym_freeze_reception,gym.freeze,gym.freeze,scidecs_gym.group_gym_reception,r,
+rule_gym_freeze_company,gym.freeze company,gym.freeze,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_locker_reception,gym.locker,gym.locker,scidecs_gym.group_gym_reception,cru,
+access_gym_locker_manager,gym.locker,gym.locker,scidecs_gym.group_gym_manager,crud,
+rule_gym_locker_company,gym.locker company,gym.locker,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_equipment_reception,gym.equipment,gym.equipment,scidecs_gym.group_gym_reception,ru,
+access_gym_equipment_manager,gym.equipment,gym.equipment,scidecs_gym.group_gym_manager,crud,
+rule_gym_equipment_company,gym.equipment company,gym.equipment,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_equipment_log_reception,gym.equipment.log,gym.equipment.log,scidecs_gym.group_gym_reception,cru,
+access_gym_equipment_log_manager,gym.equipment.log,gym.equipment.log,scidecs_gym.group_gym_manager,crud,
+rule_gym_equipment_log_company,gym.equipment.log company,gym.equipment.log,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_lead_reception,gym.lead,gym.lead,scidecs_gym.group_gym_reception,crud,
+rule_gym_lead_company,gym.lead company,gym.lead,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_instalment_reception,gym.instalment,gym.instalment,scidecs_gym.group_gym_reception,r,
+rule_gym_instalment_company,gym.instalment company,gym.instalment,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_topup_plan_reception,gym.topup.plan,gym.topup.plan,scidecs_gym.group_gym_reception,r,
+access_gym_topup_plan_manager,gym.topup.plan,gym.topup.plan,scidecs_gym.group_gym_manager,crud,
+rule_gym_topup_plan_company,gym.topup.plan company,gym.topup.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_credit_reception,gym.credit,gym.credit,scidecs_gym.group_gym_reception,r,
+rule_gym_credit_company,gym.credit company,gym.credit,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_credit_use_reception,gym.credit.use,gym.credit.use,scidecs_gym.group_gym_reception,r,
+rule_gym_credit_use_company,gym.credit.use company,gym.credit.use,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_gift_card_reception,gym.gift.card,gym.gift.card,scidecs_gym.group_gym_reception,r,
+rule_gym_gift_card_company,gym.gift.card company,gym.gift.card,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_package_staff,gym.package,gym.package,scidecs_gym.group_gym_staff,r,
+access_gym_package_manager,gym.package,gym.package,scidecs_gym.group_gym_manager,crud,
+rule_gym_package_company,gym.package company,gym.package,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_package_line_staff,gym.package.line,gym.package.line,scidecs_gym.group_gym_staff,r,
+access_gym_package_line_manager,gym.package.line,gym.package.line,scidecs_gym.group_gym_manager,crud,
+rule_gym_package_line_company,gym.package.line company,gym.package.line,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_member_package_staff,gym.member.package,gym.member.package,scidecs_gym.group_gym_staff,r,
+access_gym_member_package_manager,gym.member.package,gym.member.package,scidecs_gym.group_gym_manager,ru,
+rule_gym_member_package_company,gym.member.package company,gym.member.package,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_member_package_line_staff,gym.member.package.line,gym.member.package.line,scidecs_gym.group_gym_staff,r,
+rule_gym_member_package_line_company,gym.member.package.line company,gym.member.package.line,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_membership_plan_staff,gym.membership.plan,gym.membership.plan,scidecs_gym.group_gym_staff,r,
+access_gym_membership_plan_manager,gym.membership.plan,gym.membership.plan,scidecs_gym.group_gym_manager,crud,
+rule_gym_membership_plan_company,gym.membership.plan company,gym.membership.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_membership_staff,gym.membership,gym.membership,scidecs_gym.group_gym_staff,r,"['|', '|', '|', ('member_id.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff_id.user_id', '=', user.id), ('member_id.line_ids.staff2_id.user_id', '=', user.id), ('member_id.class_booking_ids.staff_id.user_id', '=', user.id)]"
+access_gym_membership_reception,gym.membership,gym.membership,scidecs_gym.group_gym_reception,ru,
+rule_gym_membership_company,gym.membership company,gym.membership,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_offer_staff,gym.offer,gym.offer,scidecs_gym.group_gym_staff,r,
+access_gym_offer_manager,gym.offer,gym.offer,scidecs_gym.group_gym_manager,crud,
+rule_gym_offer_company,gym.offer company,gym.offer,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_booking_staff,gym.booking,gym.booking,scidecs_gym.group_gym_staff,ru,"['|', ('line_ids.staff_id.user_id', '=', user.id), ('line_ids.staff2_id.user_id', '=', user.id)]"
+access_gym_booking_reception,gym.booking,gym.booking,scidecs_gym.group_gym_reception,crud,
+rule_gym_booking_company,gym.booking company,gym.booking,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_booking_line_staff,gym.booking.line,gym.booking.line,scidecs_gym.group_gym_staff,ru,"['|', ('staff_id.user_id', '=', user.id), ('staff2_id.user_id', '=', user.id)]"
+access_gym_booking_line_reception,gym.booking.line,gym.booking.line,scidecs_gym.group_gym_reception,crud,
+rule_gym_booking_line_company,gym.booking.line company,gym.booking.line,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_waiting_reception,gym.waiting,gym.waiting,scidecs_gym.group_gym_reception,crud,
+rule_gym_waiting_company,gym.waiting company,gym.waiting,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_bill_reception,gym.bill,gym.bill,scidecs_gym.group_gym_reception,crud,
+rule_gym_bill_company,gym.bill company,gym.bill,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_bill_line_reception,gym.bill.line,gym.bill.line,scidecs_gym.group_gym_reception,crud,
+rule_gym_bill_line_company,gym.bill.line company,gym.bill.line,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_pay_plan_manager,gym.pay.plan,gym.pay.plan,scidecs_gym.group_gym_manager,crud,
+rule_gym_pay_plan_company,gym.pay.plan company,gym.pay.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_pay_rule_manager,gym.pay.rule,gym.pay.rule,scidecs_gym.group_gym_manager,crud,
+rule_gym_pay_rule_company,gym.pay.rule company,gym.pay.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_pay_slab_manager,gym.pay.slab,gym.pay.slab,scidecs_gym.group_gym_manager,crud,
+rule_gym_pay_slab_company,gym.pay.slab company,gym.pay.slab,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_commission_staff,gym.commission,gym.commission,scidecs_gym.group_gym_staff,r,"[('user_id', '=', user.id)]"
+access_gym_commission_manager,gym.commission,gym.commission,scidecs_gym.group_gym_manager,r,
+rule_gym_commission_company,gym.commission company,gym.commission,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_target_staff,gym.target,gym.target,scidecs_gym.group_gym_staff,r,"[('user_id', '=', user.id)]"
+access_gym_target_manager,gym.target,gym.target,scidecs_gym.group_gym_manager,crud,
+rule_gym_target_company,gym.target company,gym.target,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_target_step_staff,gym.target.step,gym.target.step,scidecs_gym.group_gym_staff,r,"[('target_id.user_id', '=', user.id)]"
+access_gym_target_step_manager,gym.target.step,gym.target.step,scidecs_gym.group_gym_manager,crud,
+rule_gym_target_step_company,gym.target.step company,gym.target.step,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_pay_statement_staff,gym.pay.statement,gym.pay.statement,scidecs_gym.group_gym_staff,r,"[('staff_id.user_id', '=', user.id), ('state', '!=', 'draft')]"
+access_gym_pay_statement_manager,gym.pay.statement,gym.pay.statement,scidecs_gym.group_gym_manager,crud,
+rule_gym_pay_statement_company,gym.pay.statement company,gym.pay.statement,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_pay_statement_line_staff,gym.pay.statement.line,gym.pay.statement.line,scidecs_gym.group_gym_staff,r,"[('statement_id.staff_id.user_id', '=', user.id), ('statement_id.state', '!=', 'draft')]"
+access_gym_pay_statement_line_manager,gym.pay.statement.line,gym.pay.statement.line,scidecs_gym.group_gym_manager,crud,
+rule_gym_pay_statement_line_company,gym.pay.statement.line company,gym.pay.statement.line,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_advance_staff,gym.advance,gym.advance,scidecs_gym.group_gym_staff,r,"[('staff_id.user_id', '=', user.id)]"
+access_gym_advance_manager,gym.advance,gym.advance,scidecs_gym.group_gym_manager,r,
+rule_gym_advance_company,gym.advance company,gym.advance,,crud,"[('company_id', 'in', company_ids)]"
+access_gym_book_reception,gym.book,gym.book,scidecs_gym.group_gym_reception,crud,
+access_gym_book_time_reception,gym.book.time,gym.book.time,scidecs_gym.group_gym_reception,crud,
+access_gym_move_reception,gym.move,gym.move,scidecs_gym.group_gym_reception,crud,
+access_gym_repeat_reception,gym.repeat,gym.repeat,scidecs_gym.group_gym_reception,crud,
+access_gym_payment_reception,gym.payment,gym.payment,scidecs_gym.group_gym_reception,crud,
+access_gym_payment_line_reception,gym.payment.line,gym.payment.line,scidecs_gym.group_gym_reception,crud,
+access_gym_topup_reception,gym.topup,gym.topup,scidecs_gym.group_gym_reception,crud,
+access_gym_gift_sell_reception,gym.gift.sell,gym.gift.sell,scidecs_gym.group_gym_reception,crud,
+access_gym_gift_claim_reception,gym.gift.claim,gym.gift.claim,scidecs_gym.group_gym_reception,crud,
+access_gym_code_reception,gym.code,gym.code,scidecs_gym.group_gym_reception,crud,
+access_gym_join_reception,gym.join,gym.join,scidecs_gym.group_gym_reception,crud,
+access_gym_split_reception,gym.split,gym.split,scidecs_gym.group_gym_reception,crud,
+access_gym_freeze_set_reception,gym.freeze.set,gym.freeze.set,scidecs_gym.group_gym_reception,crud,
+access_gym_membership_change_reception,gym.membership.change,gym.membership.change,scidecs_gym.group_gym_reception,crud,
+access_gym_class_book_reception,gym.class.book,gym.class.book,scidecs_gym.group_gym_reception,crud,
+access_gym_credit_change_manager,gym.credit.change,gym.credit.change,scidecs_gym.group_gym_manager,crud,
+access_gym_staff_payment_manager,gym.staff.payment,gym.staff.payment,scidecs_gym.group_gym_manager,crud,
+access_gym_workout_give_staff,gym.workout.give,gym.workout.give,scidecs_gym.group_gym_staff,crud,
+access_account_move_gym,account.move of bills,account.move,scidecs_gym.group_gym_reception,r,"[('gym_bill_id', '!=', False)]"
+access_account_move_line_gym,account.move.line of bills,account.move.line,scidecs_gym.group_gym_reception,r,"[('move_id.gym_bill_id', '!=', False)]"
+access_account_payment_gym,account.payment of bills,account.payment,scidecs_gym.group_gym_reception,r,"[('gym_bill_id', '!=', False)]"
+access_account_journal_gym,account.journal,account.journal,scidecs_gym.group_gym_reception,r,
