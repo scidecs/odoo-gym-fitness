@@ -7,7 +7,7 @@ from urllib.parse import quote
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from . import compat
+from . import code128, compat
 from .gym_staff import GENDERS
 
 MANAGER = "scidecs_gym.group_gym_manager"
@@ -395,6 +395,10 @@ class GymMember(models.Model):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("New Bill"), "res_model": "gym.bill",
                 "view_mode": "form", "context": {"default_member_id": self.id}}
+
+    def _barcode(self):
+        """Drawn here, because Odoo's own barcode needs a drawing package that some servers lack."""
+        return code128.picture(self.card_code or "")
 
     def action_whatsapp(self):
         """Open WhatsApp with this number. Nothing is sent by Odoo."""
