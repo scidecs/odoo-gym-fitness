@@ -8,7 +8,7 @@ Gym & Fitness Manager
 Memberships, a front desk that says who may come in, group classes, personal training, packages, member credit, offers and
 trainer commission for gyms, studios and fitness clubs. Free, for Odoo 17, 18, 19 and 20, Community and Enterprise.
 """,
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Services",
     "author": "Scidecs",
     "maintainer": "Scidecs",
