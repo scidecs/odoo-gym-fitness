@@ -20,6 +20,18 @@ class TestScreens(GymCommon):
                 with self.subTest(user=user.login, menu=menu.name):
                     env[action.res_model].get_views(views)
 
+    def test_member_card_barcode(self):
+        Report = self.env["ir.actions.report"]
+        html = Report._render_qweb_html("scidecs_gym.card_document", self.member.ids)[0].decode()
+        self.assertIn('src="%s"' % self.member._barcode(), html)
+        self.assertTrue(self.member._barcode().startswith("data:image/svg+xml;base64,"))
+        self.assertNotIn("/report/barcode/", html)
+        # A card number that no barcode can hold: the card is printed with the number alone.
+        self.member.card_code = "\u0634-7"
+        html = Report._render_qweb_html("scidecs_gym.card_document", self.member.ids)[0].decode()
+        self.assertNotIn('alt="Barcode"', html)
+        self.assertIn("\u0634-7", html)
+
     def test_booking_form(self):
         with Form(self.env(user=self.desk)["gym.booking"]) as form:
             form.member_id = self.member

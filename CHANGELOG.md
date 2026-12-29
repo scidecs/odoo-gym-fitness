@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (December 2026)
+
+- Member cards always print their barcode, also on servers without Odoo's barcode drawing package
+- The WhatsApp help link names the right app
+
 ## 1.0.0 (December 2026)
 
 First release for Odoo 17, 18, 19 and 20.

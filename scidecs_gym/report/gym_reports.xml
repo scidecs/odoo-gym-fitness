@@ -36,7 +36,8 @@
             <div class="page"><div class="border rounded p-3" style="width: 86mm; page-break-inside: avoid;">
                 <div style="font-size: 12px;" t-field="o.company_id.name"/>
                 <div class="fw-bold" style="font-size: 20px;" t-field="o.name"/>
-                <div class="mt-3 text-center"><img alt="Barcode" t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=600&amp;height=120' % o.card_code" style="width: 74mm; height: 18mm;"/></div>
+                <t t-set="barcode" t-value="o._barcode()"/>
+                <div t-if="barcode" class="mt-3 text-center"><img alt="Barcode" t-att-src="barcode" style="width: 74mm; height: 18mm;"/></div>
                 <div class="text-center" t-field="o.card_code"/>
             </div></div>
         </t></t></t>
